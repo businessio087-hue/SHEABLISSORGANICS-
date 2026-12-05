@@ -441,6 +441,9 @@ h1 span, h2 i { font-style: italic; font-weight: 300; }
 .account-status { color: var(--terracotta-deep); margin: 16px 0 22px; }
 .account-status:empty { display: none; }
 .account-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 26px 0; }
+.account-auth-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 28px; }
+.account-auth-grid .customer-form { margin-top: 0; }
+.account-auth-grid h3 { font-family: var(--serif); font-size: 28px; font-weight: 400; margin: 0 0 20px; }
 .account-primary, .account-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 13px 22px; border: 1px solid var(--espresso); background: var(--espresso); color: var(--cream); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
 .account-secondary { color: var(--espresso); background: transparent; }
 .account-primary:disabled, .account-secondary:disabled { opacity: .55; cursor: wait; }
@@ -490,6 +493,7 @@ h1 span, h2 i { font-style: italic; font-weight: 300; }
   .header-actions .text-button { font-size: 9px; letter-spacing: .1em; }
   .account-main { padding-top: 42px; padding-bottom: 60px; }
   .account-heading { margin: 32px 0; }
+  .account-auth-grid { grid-template-columns: 1fr; gap: 28px; }
   .customer-form-grid, .saved-products { grid-template-columns: 1fr; }
   .account-primary, .account-secondary { width: 100%; }
   .customer-form > button { margin-right: 0; }
