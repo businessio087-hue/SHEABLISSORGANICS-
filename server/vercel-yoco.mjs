@@ -23,11 +23,11 @@ export const readRawBody = async (req, maxBytes = 1024 * 1024) => {
 
 export const createSupabaseAdmin = () => {
   const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceRoleKey) {
-    throw new Error('Supabase server credentials are not configured.');
+  const secretKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !secretKey) {
+    throw new Error('SUPABASE_URL and SUPABASE_SECRET_KEY are required for server-side Supabase access.');
   }
-  return createClient(url, serviceRoleKey, {
+  return createClient(url, secretKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 };
