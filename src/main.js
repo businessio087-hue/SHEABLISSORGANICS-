@@ -180,7 +180,7 @@ checkoutForm?.addEventListener('submit', async (event) => {
   }
   if (checkoutMessage) checkoutMessage.textContent = 'Opening secure Yoco checkout…';
   try {
-    const response = await fetch('/api/yoco/create-checkout', {
+    const response = await fetch('/api/create-checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

@@ -415,10 +415,12 @@ const handleWebhook = async (req, res) => {
 
 export async function yocoApiHandler(req, res) {
   const url = new URL(req.url || '/', 'http://localhost');
-  if (!url.pathname.startsWith('/api/yoco/')) return false;
+  const createCheckoutPaths = ['/api/yoco/create-checkout', '/api/create-checkout'];
+  const webhookPaths = ['/api/yoco/webhook', '/api/yoco-webhook'];
+  if (!url.pathname.startsWith('/api/yoco/') && !createCheckoutPaths.includes(url.pathname) && !webhookPaths.includes(url.pathname)) return false;
   try {
-    if (url.pathname === '/api/yoco/create-checkout' && req.method === 'POST') return await createCheckout(req, res), true;
-    if (url.pathname === '/api/yoco/webhook' && req.method === 'POST') return await handleWebhook(req, res), true;
+    if (createCheckoutPaths.includes(url.pathname) && req.method === 'POST') return await createCheckout(req, res), true;
+    if (webhookPaths.includes(url.pathname) && req.method === 'POST') return await handleWebhook(req, res), true;
     if (url.pathname === '/api/yoco/order-status' && req.method === 'GET') return await getOrderStatus(req, res, url), true;
     json(res, 405, { error: 'Method not allowed.' });
   } catch (error) {
